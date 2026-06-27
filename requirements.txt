@@ -1,0 +1,8 @@
+# Core
+pandas>=2.0
+numpy>=1.24
+matplotlib>=3.7
+tqdm>=4.66
+
+# Performance / tear-sheet reporting
+pyfolio-reloaded>=0.9.5   # imported as `pyfolio`; maintained fork of Quantopian's pyfolio
