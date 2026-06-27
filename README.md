@@ -70,11 +70,32 @@ jupyter notebook notebooks/01_trend_following_research.ipynb
 
 ### Data
 
-The notebook reads logarithmic returns from per-instrument CSVs named
-`{ticker}.csv` (e.g. `NQ.csv`, `JY.csv`, `BTC.csv`), each indexed by a `date`
-timestamp column. **Data is not bundled** (see `.gitignore`) — drop the CSV files
-next to the notebook, or point `read_data()` at your own path. The original
-exercise data is the standard continuous-futures course dataset.
+The notebook works on **intraday logarithmic returns of continuous
+(back-adjusted) futures** — one CSV per instrument named `{ticker}.csv`. Each
+file is indexed by a `date` timestamp column (`YYYY-MM-DD HH:MM:SS`, ~5-minute
+bars) holding the log-return series; coarser timeframes are produced by
+resampling inside the notebook.
+
+Instruments used in this study:
+
+| Ticker | Instrument                          | Asset class |
+|--------|-------------------------------------|-------------|
+| `NQ`   | E-mini Nasdaq-100 index futures (CME) | Equity index |
+| `JY`   | Japanese Yen FX futures (CME)        | Currency     |
+| `BTC`  | Bitcoin                              | Crypto       |
+
+**Data is not bundled** (see `.gitignore`). To reproduce, supply your own
+`{ticker}.csv` files next to the notebook. Continuous-futures return series like
+these are typically obtained from:
+
+- commercial historical-data vendors that publish ready-made back-adjusted
+  continuous-futures series, or
+- a broker / exchange market-data API (e.g. CME-listed contracts via a broker;
+  crypto such as BTC directly from an exchange API), or
+- built yourself by stitching and back-adjusting consecutive contract expiries
+  into a single continuous series.
+
+Any source works as long as the CSV matches the `date` + log-return format above.
 
 ## Project structure
 
